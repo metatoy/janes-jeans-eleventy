@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Shop
+pagination:
+  data: products.products
+  size: 5
+  alias: pageItems
+permalink: "{% if pagination.pageNumber == 0 %}/shop/{% else %}/shop/page/{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+<h1>{{ copy.shop.title }}</h1>
+<div class="product-grid">
+  {% for product in pageItems %}{% include "card.njk" %}{% endfor %}
+</div>
+<div class="pager">
+  {% if pagination.href.previous %}<a href="{{ pagination.href.previous }}">Previous</a>{% endif %}
+  <span>Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages.length }}</span>
+  {% if pagination.href.next %}<a href="{{ pagination.href.next }}">Next</a>{% endif %}
+</div>

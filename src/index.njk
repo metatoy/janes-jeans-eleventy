@@ -1,0 +1,16 @@
+---
+layout: base.njk
+title: Janes Jeans
+permalink: /
+---
+{% include "hero.njk" %}
+<h2>{{ copy.sections.featuredTitle }}</h2>
+<div class="product-grid">
+  {% for product in products.products | first(4) %}{% include "card.njk" %}{% endfor %}
+</div>
+<h2>{{ copy.sections.newWashesTitle }}</h2>
+<div class="product-grid">
+  {% for product in products.products | newWashes %}{% include "card.njk" %}{% endfor %}
+</div>
+<h2>{{ copy.sections.aboutTeaserTitle }}</h2>
+<p>{{ copy.sections.aboutTeaserBody }}</p>

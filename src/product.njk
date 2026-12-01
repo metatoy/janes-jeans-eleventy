@@ -1,0 +1,38 @@
+---
+layout: base.njk
+pagination:
+  data: products.products
+  size: 1
+  alias: product
+permalink: "/product/{{ product.slug }}/"
+eleventyComputed:
+  title: "{{ product.name }}"
+---
+<div class="product">
+  <div class="product-media">
+    <img src="/assets/products/{{ product.image }}.svg" alt="{{ product.name }}" width="600" height="750">
+  </div>
+  <div>
+    <h1>{{ product.name }}</h1>
+    <p class="price">{{ product.priceCents | money }}{% if product.badge %}<span class="badge">{{ product.badge }}</span>{% endif %}</p>
+    <p>{{ product.summary }}</p>
+    <h2>{{ copy.product.sizeLabel }}</h2>
+    <ul class="chips">
+      {% for s in product.sizes %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+    <p>{{ copy.product.sizeHelp }}</p>
+    <p><a class="btn btn-primary" href="/shop/">{{ copy.product.addToCart }}</a><a class="btn btn-secondary" href="/shop/">{{ copy.product.buyNow }}</a></p>
+    <details open>
+      <summary>{{ copy.product.tabs.details }}</summary>
+      <p>{{ product.fit }} fit. {{ product.wash }} wash. Sizes {{ product.sizes | first(1) | join("") }} to {{ product.sizes | last }}.</p>
+    </details>
+    <details>
+      <summary>{{ copy.product.tabs.care }}</summary>
+      <p>{{ copy.product.careBody }}</p>
+    </details>
+  </div>
+</div>
+<h2>You may also like</h2>
+<div class="product-grid">
+  {% for product in products.products | related(product.slug) %}{% include "card.njk" %}{% endfor %}
+</div>

@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Lookbook
+permalink: /lookbook/
+---
+<h1>Lookbook</h1>
+<ul class="post-list">
+  {% for p in posts.posts | reverse %}
+  <li>
+    <div class="thumb"><img src="/assets/products/{{ p.image }}.svg" alt="" width="160" height="200" loading="lazy"></div>
+    <div>
+      <h2><a href="/lookbook/{{ p.slug }}/">{{ p.title }}</a></h2>
+      <p>{{ p.date }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Denim that gets better with you.">
+    <title>{{ title or "Janes Jeans" }}</title>
+    <link rel="stylesheet" href="/styles/tokens.css">
+    <link rel="stylesheet" href="/styles/site.css">
+  </head>
+  <body>
+    {% include "header.njk" %}
+    <main class="site-main">{{ content | safe }}</main>
+    {% include "footer.njk" %}
+  </body>
+</html>

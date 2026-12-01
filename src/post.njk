@@ -1,0 +1,16 @@
+---
+layout: base.njk
+pagination:
+  data: posts.posts
+  size: 1
+  alias: post
+permalink: "/lookbook/{{ post.slug }}/"
+eleventyComputed:
+  title: "{{ post.title }}"
+---
+<article class="post-body">
+  <h1>{{ post.title }}</h1>
+  <p>{{ post.date }}</p>
+  <img src="/assets/products/{{ post.image }}.svg" alt="" width="400" height="500">
+  {% for t in post.body | paragraphs %}<p>{{ t }}</p>{% endfor %}
+</article>

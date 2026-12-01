@@ -1,0 +1,17 @@
+{
+  "name": "janes-jeans-eleventy",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "node scripts/clean.mjs && eleventy"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

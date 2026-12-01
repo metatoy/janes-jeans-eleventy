@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="footer-cols">
+    {% for col in nav.footer %}
+    <div>
+      <h4>{{ col.heading }}</h4>
+      <ul>
+        {% for l in col.links %}<li><a href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="legal">© 2026 Janes Jeans. A fictional store.</p>
+</footer>
