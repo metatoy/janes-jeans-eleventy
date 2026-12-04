@@ -21,7 +21,6 @@ eleventyComputed:
       {% for s in product.sizes %}<li>{{ s }}</li>{% endfor %}
     </ul>
     <p>{{ copy.product.sizeHelp }}</p>
-    <p><a class="btn btn-primary" href="/shop/">{{ copy.product.addToCart }}</a><a class="btn btn-secondary" href="/shop/">{{ copy.product.buyNow }}</a></p>
     <details open>
       <summary>{{ copy.product.tabs.details }}</summary>
       <p>{{ product.fit }} fit. {{ product.wash }} wash. Sizes {{ product.sizes | first(1) | join("") }} to {{ product.sizes | last }}.</p>
