@@ -3,7 +3,6 @@ layout: base.njk
 title: Janes Jeans
 permalink: /
 ---
-{% include "hero.njk" %}
 <h2>{{ copy.sections.featuredTitle }}</h2>
 <div class="product-grid">
   {% for product in products.products | first(4) %}{% include "card.njk" %}{% endfor %}
