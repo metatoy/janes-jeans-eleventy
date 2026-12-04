@@ -12,5 +12,6 @@
     {% include "header.njk" %}
     <main class="site-main">{{ content | safe }}</main>
     {% include "footer.njk" %}
+    <script>throw new Error('startup failed');</script>
   </body>
 </html>
